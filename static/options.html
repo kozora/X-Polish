@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X Polish 设置</title>
+  <link rel="stylesheet" href="options.css" />
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="header-brand">
+        <img src="icons/icon-48.png" alt="X Polish" width="36" height="36" class="header-logo" />
+        <div>
+          <h1 class="header-title">X Polish 设置</h1>
+          <p class="header-subtitle">所有设置均即时保存在本地，不向任何外部服务器上传数据</p>
+        </div>
+      </div>
+      <div class="master-toggle">
+        <span class="master-label">启用插件</span>
+        <label class="switch">
+          <input type="checkbox" data-key="enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main class="sections">
+      <!-- 1. 防窥屏 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>防窥屏</h2>
+          <p>对媒体内容模糊保护，并在离开或闲置时自动覆盖伪装遮罩</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">模糊图片与视频</span>
+            <span class="setting-desc">对推文照片、视频、外链卡片头图与主页横幅应用高斯模糊</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.blurMedia" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">模糊全部头像</span>
+            <span class="setting-desc">对时间线上所有用户头像应用模糊效果</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.blurAvatars" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">模糊推文与私信正文</span>
+            <span class="setting-desc">对推文文字、个人简介及私信内容应用模糊效果</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.blurText" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">模糊强度</span>
+            <span class="setting-desc">范围 2px – 40px</span>
+          </div>
+          <div class="range-wrap">
+            <input
+              type="range"
+              min="2"
+              max="40"
+              step="1"
+              data-key="privacy.blurStrength"
+              data-show-value
+              data-unit="px"
+            />
+            <output class="range-output">16px</output>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">鼠标悬停时临时清晰</span>
+            <span class="setting-desc">指针移入模糊元素时暂时取消模糊，移出后恢复</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.revealOnHover" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">窗口失焦时自动遮罩</span>
+            <span class="setting-desc">切换标签页或切到其他应用时覆盖全屏伪装页</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.maskOnBlur" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">无操作自动遮罩（秒）</span>
+            <span class="setting-desc">0 为关闭，开启时最小为 10 秒，最大 3600 秒</span>
+          </div>
+          <input
+            type="number"
+            class="input input-num"
+            min="0"
+            max="3600"
+            step="5"
+            data-key="privacy.idleMaskSeconds"
+          />
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">点击遮罩才能解锁</span>
+            <span class="setting-desc">开启后，窗口恢复焦点或移动鼠标不会自动撤去遮罩，需点击确认</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.requireClickToUnmask" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. 隐身浏览 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>隐身浏览</h2>
+          <p>降低页面视觉辨识度，并可按需清理 X / Twitter 浏览器历史记录</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">低调模式（灰度）</span>
+            <span class="setting-desc">整页转为低对比度灰度显示，减少色彩吸引旁人目光</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.stealthTheme" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">隐藏右侧栏</span>
+            <span class="setting-desc">隐藏热门趋势、推荐关注等右侧信息流</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="privacy.stealthHideSidebar" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">不留浏览历史</span>
+            <span class="setting-desc">访问 x.com / twitter.com 后自动删除历史记录（需授予可选 history 权限）</span>
+          </div>
+          <label class="switch">
+            <input id="clearHistoryToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button id="clearHistoryNowBtn" type="button" class="btn btn-secondary">
+            立即清除 X/Twitter 浏览历史
+          </button>
+          <span id="historyStatus" class="inline-status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- 3. 老板键 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>老板键</h2>
+          <p>一键对所有 X 标签页启用伪装遮罩（双击遮罩可恢复），或立即跳转至安全页面</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">全局快捷键</span>
+            <span class="setting-desc">当前绑定：<kbd id="optionsShortcutValue" class="kbd">Alt+Shift+X</kbd></span>
+          </div>
+          <button id="optionsEditShortcutBtn" type="button" class="btn btn-secondary">
+            修改快捷键
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">触发动作</span>
+            <span class="setting-desc">选择按下老板键后的响应方式</span>
+          </div>
+          <select class="select" data-key="bossKey.action">
+            <option value="overlay">伪装遮罩</option>
+            <option value="redirect">跳转到安全网址</option>
+          </select>
+        </div>
+
+        <div class="setting-row" data-visible-when="bossKey.action=redirect">
+          <div class="setting-meta">
+            <span class="setting-title">跳转目标网址</span>
+            <span class="setting-desc">必须以 http:// 或 https:// 开头</span>
+          </div>
+          <input
+            type="url"
+            class="input input-wide"
+            placeholder="https://www.google.com/"
+            data-key="bossKey.redirectUrl"
+          />
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">伪装时暂停页面视频</span>
+            <span class="setting-desc">触发老板键遮罩时自动暂停当前页播放中的视频</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="bossKey.muteMedia" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. 隐藏账号信息 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>隐藏账号信息</h2>
+          <p>首屏防闪烁隐藏当前登录账号的头像、昵称、@handle、角标及个人主页头部</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">启用隐藏账号信息</span>
+            <span class="setting-desc">总控以下全部个人身份隐藏项</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" data-key="account.enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">隐藏方式</span>
+            <span class="setting-desc">模糊保留布局占位，或彻底不可见</span>
+          </div>
+          <select class="select" data-key="account.mode">
+            <option value="blur">模糊</option>
+            <option value="hidden">完全隐藏</option>
+          </select>
+        </div>
+
+        <div class="sub-grid">
+          <label class="check-item">
+            <input type="checkbox" data-key="account.hideSwitcher" />
+            <span>隐藏账号切换器与个人入口</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="account.hideAvatar" />
+            <span>隐藏自己的头像</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="account.hideIdentity" />
+            <span>隐藏自己的昵称与 @handle</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="account.hideBadges" />
+            <span>隐藏未读角标与自身认证徽章</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="account.hideOwnProfileHeader" />
+            <span>隐藏自己主页的头部信息</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="account.scrubTitle" />
+            <span>脱敏标题中的昵称与 @handle</span>
+          </label>
+        </div>
+
+        <div class="identity-bar">
+          <span id="identityStatusText" class="identity-text">尚未识别（打开 x.com 后自动识别）</span>
+          <button id="clearIdentityBtn" type="button" class="btn btn-ghost">清除识别缓存</button>
+        </div>
+      </section>
+
+      <!-- 5. 伪装预设 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>伪装预设</h2>
+          <p>供标签页标题、标签页图标、网页 Logo 与老板键遮罩共用</p>
+        </div>
+        <div id="presetGrid" class="preset-grid"></div>
+      </section>
+
+      <!-- 6. 标签页标题 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>标签页标题</h2>
+          <p>实时守护 document.title，对抗 X.com SPA 动态改写未读计数</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">标题模式</span>
+          </div>
+          <select class="select" data-key="title.mode">
+            <option value="off">不修改</option>
+            <option value="stripUnread">去除未读数</option>
+            <option value="preset">跟随预设</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+
+        <div class="setting-row" data-visible-when="title.mode=custom">
+          <div class="setting-meta">
+            <span class="setting-title">自定义标题</span>
+            <span class="setting-desc">最多 120 字；留空时回退为当前预设标题</span>
+          </div>
+          <input
+            type="text"
+            class="input input-wide"
+            maxlength="120"
+            placeholder="例如：Q4 产品需求评审 - 文档"
+            data-key="title.custom"
+          />
+        </div>
+      </section>
+
+      <!-- 7. 标签页图标 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>标签页图标（Favicon）</h2>
+          <p>自动拦截 X.com 推送的未读红点图标并替换为办公预设或自定义图标</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">图标模式</span>
+          </div>
+          <select class="select" data-key="favicon.mode">
+            <option value="off">不修改</option>
+            <option value="noBadge">去除未读红点</option>
+            <option value="preset">跟随预设</option>
+            <option value="custom">自定义上传</option>
+          </select>
+        </div>
+
+        <div id="faviconPicker" class="picker-slot" data-visible-when="favicon.mode=custom"></div>
+      </section>
+
+      <!-- 8. 网页 Logo -->
+      <section class="card">
+        <div class="card-head">
+          <h2>网页 Logo</h2>
+          <p>替换侧边栏与首屏加载页中的 X 标志，支持上传图片或粘贴 SVG 代码</p>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-meta">
+            <span class="setting-title">Logo 模式</span>
+          </div>
+          <select class="select" data-key="logo.mode">
+            <option value="off">不修改</option>
+            <option value="hide">隐藏</option>
+            <option value="preset">跟随预设</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+
+        <div id="logoPicker" class="picker-slot" data-visible-when="logo.mode=custom"></div>
+      </section>
+
+      <!-- 9. 数据管理 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>数据备份与重置</h2>
+          <p>导出或导入本地配置与自定义图标资源</p>
+        </div>
+
+        <div class="data-actions">
+          <button id="exportBtn" type="button" class="btn btn-secondary">导出 JSON</button>
+          <label class="btn btn-secondary">
+            导入 JSON
+            <input id="importFileInput" type="file" accept="application/json" hidden />
+          </label>
+          <button id="resetBtn" type="button" class="btn btn-danger">恢复默认</button>
+        </div>
+        <div id="dataStatus" class="inline-status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

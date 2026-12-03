@@ -1,0 +1,35 @@
+{
+  "name": "x-polish",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy & disguise toolkit for x.com",
+  "license": "MIT",
+  "homepage": "https://github.com/kozora/X-Polish#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kozora/X-Polish.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "icons": "node scripts/gen-icons.mjs",
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node tests/e2e/smoke.spec.mjs",
+    "pack": "npm run build && node scripts/pack.mjs",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

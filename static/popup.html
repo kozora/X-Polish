@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X Polish</title>
+  <link rel="stylesheet" href="popup.css" />
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <div class="popup">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon-32.png" alt="X Polish" width="24" height="24" />
+        <div>
+          <h1 class="brand-title">X Polish</h1>
+          <p class="brand-sub">职场防窥与伪装助手</p>
+        </div>
+      </div>
+      <label class="switch" aria-label="总开关">
+        <input type="checkbox" data-key="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="boss-card">
+      <button id="bossBtn" type="button" class="boss-btn">🛡 立即伪装</button>
+      <div class="shortcut-row">
+        <span class="shortcut-label">老板键：<kbd id="shortcutValue">Alt+Shift+X</kbd></span>
+        <a id="editShortcutLink" href="#" class="link-action">修改</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="field-label" for="presetSelect">伪装预设</label>
+      <select id="presetSelect" class="select" data-key="disguise.presetId"></select>
+    </section>
+
+    <section class="card toggles-card">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">模糊图片与视频</span>
+          <span class="toggle-desc">悬停可临时预览</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-key="privacy.blurMedia" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">隐藏账号信息</span>
+          <span class="toggle-desc">头像、昵称、@handle 与角标</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-key="account.enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">失焦自动遮罩</span>
+          <span class="toggle-desc">切换窗口时立即覆盖伪装页</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-key="privacy.maskOnBlur" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">低调模式</span>
+          <span class="toggle-desc">全页低对比度灰度显示</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-key="privacy.stealthTheme" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-title">标签页与 Logo 伪装</span>
+          <span class="toggle-desc">同步替换标题、图标与页面 Logo</span>
+        </div>
+        <label class="switch">
+          <input id="disguiseToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <p id="notXNotice" class="notice" hidden>当前不是 x.com 页面，设置会在 x.com 上生效</p>
+
+    <footer class="footer">
+      <button id="openOptionsBtn" type="button" class="options-link">全部设置 →</button>
+    </footer>
+  </div>
+</body>
+</html>

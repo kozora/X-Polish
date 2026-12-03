@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>(3) Home / X</title>
+  <link rel="shortcut icon" href="https://abs.twimg.com/favicons/twitter-pip.3.ico" />
+</head>
+<body>
+  <header role="banner">
+    <h1 role="heading">
+      <a href="/home" aria-label="X" style="display:inline-block;width:40px;height:40px;">
+        <div>
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M1 1h22v22H1z" /></svg>
+        </div>
+      </a>
+    </h1>
+    <nav role="navigation">
+      <a data-testid="AppTabBar_Profile_Link" href="/testuser">Profile</a>
+      <span aria-live="polite">3</span>
+    </nav>
+    <button data-testid="SideNav_AccountSwitcher_Button" type="button">
+      <div data-testid="UserAvatar-Container-testuser">Avatar</div>
+      <div>
+        <span>Test User</span>
+        <span>@testuser</span>
+      </div>
+    </button>
+  </header>
+
+  <main>
+    <div data-testid="primaryColumn">
+      <article>
+        <div data-testid="User-Name">
+          <a href="/testuser">Test User</a>
+          <a href="/testuser">@testuser</a>
+        </div>
+        <div data-testid="tweetText">Hello from fixture tweet</div>
+        <div data-testid="tweetPhoto" style="width:200px;height:120px;background:#ccc;">Photo</div>
+      </article>
+    </div>
+    <aside data-testid="sidebarColumn">Sidebar</aside>
+  </main>
+
+  <script>
+    setTimeout(() => {
+      document.title = '(5) Home / X';
+      const link = document.querySelector('link[rel="shortcut icon"]');
+      if (link) {
+        link.setAttribute('href', 'https://abs.twimg.com/favicons/twitter-pip.3.ico?v=2');
+      }
+    }, 800);
+  </script>
+</body>
+</html>

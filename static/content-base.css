@@ -1,0 +1,4 @@
+html:not([data-xp-ready]) [data-testid="SideNav_AccountSwitcher_Button"],
+html:not([data-xp-ready]) [data-testid="DashButton_ProfileIcon_Link"] {
+  visibility: hidden !important;
+}
