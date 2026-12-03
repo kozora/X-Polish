@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify tag matches package.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8')).version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::Tag version ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
+            exit 1
+          fi
+          echo "Verified version: $PKG_VERSION"
+
+      - name: Verify typecheck, unit tests, and build
+        run: npm run verify
+
+      - name: Pack extension zip
+        run: npm run pack
+
+      - name: Generate SHA-256 checksum
+        run: |
+          ZIP="x-polish-${GITHUB_REF_NAME}.zip"
+          SUM="${ZIP}.sha256"
+          test -f "$ZIP"
+          sha256sum "$ZIP" > "$SUM"
+          cat "$SUM"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ZIP="x-polish-${GITHUB_REF_NAME}.zip"
+          SUM="${ZIP}.sha256"
+          NOTES="$(cat <<'EOF'
+          ## 安装方式 / Installation
+
+          1. 下载下方附件 `x-polish-v*.zip` 并解压到本地目录。
+          2. 打开 Chrome 访问 `chrome://extensions/`，开启右上角 **开发者模式**。
+          3. 点击 **加载已解压的扩展程序**，选择解压后的目录即可。
+
+          ---
+
+          1. Download and extract `x-polish-v*.zip` below.
+          2. Open `chrome://extensions/` in Chrome and enable **Developer mode**.
+          3. Click **Load unpacked** and select the extracted folder.
+          EOF
+          )"
+          gh release create "$GITHUB_REF_NAME" "$ZIP" "$SUM" \
+            --title "X Polish ${GITHUB_REF_NAME}" \
+            --notes "$NOTES" \
+            --generate-notes
